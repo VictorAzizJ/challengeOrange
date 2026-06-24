@@ -1,0 +1,233 @@
+/* PS1-inspired scoped styles for the Start room — inspired by PSone.css */
+
+.start-room {
+  --ps1-bg-deep: #06093b;
+  --ps1-bg-mid: #0d2289;
+  --ps1-border: #c6c6c6;
+  --ps1-text: #e8e6f0;
+  --ps1-text-dim: #aaa9af;
+  --ps1-accent: #e8782a;
+  --ps1-shadow: #000;
+
+  font-family: var(--font-ps1-mono), "Courier New", monospace;
+  color: var(--ps1-text);
+  -webkit-font-smoothing: none;
+  -moz-osx-font-smoothing: unset;
+  image-rendering: pixelated;
+}
+
+.start-room .font-ps1 {
+  font-family: var(--font-ps1-pixel), monospace;
+  letter-spacing: 0.05em;
+}
+
+/* Chunky PS1 container with double pixel border */
+.ps1-container {
+  position: relative;
+  background-image: linear-gradient(180deg, var(--ps1-bg-mid) 0%, var(--ps1-bg-deep) 100%);
+  border: 1px solid var(--ps1-border);
+  border-radius: 8px;
+  box-shadow:
+    inset 0 0 2px 2px rgba(0, 0, 0, 0.35),
+    0 4px 0 0 var(--ps1-shadow);
+}
+
+.ps1-container::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  border-radius: 7px;
+  pointer-events: none;
+  box-sizing: border-box;
+}
+
+/* 8-bit button — PSone.css .btn inspired */
+.ps1-btn {
+  cursor: pointer;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-transform: uppercase;
+  color: white;
+  font-family: var(--font-ps1-pixel), monospace;
+  font-size: 0.5rem;
+  font-weight: bold;
+  text-shadow: 1px 1px var(--ps1-shadow);
+  padding: 0.5rem 0.25rem;
+  background: linear-gradient(
+    to right,
+    transparent,
+    #aeafae,
+    transparent
+  );
+  border: 0;
+  border-top: 2px solid;
+  border-bottom: 2px solid;
+  border-image: linear-gradient(
+      to right,
+      transparent,
+      rgba(255, 255, 255, 0.25),
+      transparent
+    )
+    1;
+  border-radius: 0;
+  transition: background 0.15s ease;
+  -webkit-font-smoothing: none;
+}
+
+.ps1-btn:hover:not(:disabled) {
+  background: linear-gradient(
+    to right,
+    transparent,
+    lightgrey,
+    transparent
+  );
+}
+
+.ps1-btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.ps1-btn.active,
+.ps1-btn[aria-pressed="true"] {
+  background: linear-gradient(
+    to right,
+    transparent,
+    var(--ps1-accent),
+    transparent
+  );
+  color: #fff;
+  text-shadow: 1px 1px var(--ps1-shadow), 0 0 6px rgba(232, 120, 42, 0.6);
+}
+
+.ps1-btn.power-off {
+  background: linear-gradient(
+    to right,
+    transparent,
+    #b62f28,
+    transparent
+  );
+}
+
+/* CRT TV bezel */
+.crt-bezel {
+  position: relative;
+  padding: 12px;
+  background: linear-gradient(145deg, #2a2a2e 0%, #1a1a1c 50%, #0d0d0f 100%);
+  border: 3px solid #4a4a52;
+  border-radius: 12px;
+  box-shadow:
+    inset 0 2px 8px rgba(255, 255, 255, 0.08),
+    inset 0 -4px 12px rgba(0, 0, 0, 0.6),
+    0 6px 0 0 #0a0a0c,
+    0 8px 24px rgba(0, 0, 0, 0.5);
+}
+
+.crt-bezel::before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border: 2px solid #1a1a1e;
+  border-radius: 6px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.crt-screen {
+  position: relative;
+  overflow: hidden;
+  border-radius: 4px;
+  background: #0a0a0a;
+}
+
+/* CRT scanlines overlay */
+.crt-scanlines {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 0, 0, 0.18) 2px,
+    rgba(0, 0, 0, 0.18) 4px
+  );
+}
+
+/* Subtle CRT screen glow */
+.crt-glow {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  background: radial-gradient(
+    ellipse at center,
+    transparent 55%,
+    rgba(0, 0, 0, 0.45) 100%
+  );
+}
+
+/* Remote shell — controller body */
+.ps1-remote {
+  background: linear-gradient(180deg, #3c3d3f 0%, #2a2b2d 40%, #1e1f21 100%);
+  border: 2px solid #5a5b5d;
+  border-radius: 4px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 6px 0 0 #141516,
+    0 10px 28px rgba(0, 0, 0, 0.45);
+}
+
+.ps1-remote-lcd {
+  background: #0a1628;
+  border: 2px solid #1a3050;
+  box-shadow: inset 0 0 8px rgba(0, 80, 160, 0.25);
+  font-family: var(--font-ps1-pixel), monospace;
+}
+
+/* Pixel text shadow for headings */
+.ps1-title {
+  font-family: var(--font-ps1-pixel), monospace;
+  color: var(--ps1-text-dim);
+  text-transform: uppercase;
+  text-shadow: 2px 2px var(--ps1-shadow);
+  letter-spacing: 0.08em;
+  -webkit-font-smoothing: none;
+}
+
+/* Boot screen flicker animation */
+@keyframes ps1-flicker {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  92% {
+    opacity: 1;
+  }
+  93% {
+    opacity: 0.85;
+  }
+  94% {
+    opacity: 1;
+  }
+  96% {
+    opacity: 0.9;
+  }
+}
+
+.start-room .ps1-flicker {
+  animation: ps1-flicker 4s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .start-room .ps1-flicker {
+    animation: none;
+  }
+
+  .crt-scanlines {
+    opacity: 0.5;
+  }
+}

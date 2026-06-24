@@ -1,0 +1,134 @@
+@keyframes tb-signal-flicker {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  7% {
+    opacity: 0.35;
+  }
+  8% {
+    opacity: 1;
+  }
+  22% {
+    opacity: 0.8;
+  }
+  23% {
+    opacity: 1;
+  }
+  41% {
+    opacity: 0.2;
+  }
+  42% {
+    opacity: 1;
+  }
+  63% {
+    opacity: 0.55;
+  }
+  64% {
+    opacity: 1;
+  }
+}
+
+@keyframes tb-signal-jitter {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  10% {
+    transform: translate3d(-6px, 2px, 0);
+  }
+  20% {
+    transform: translate3d(5px, -3px, 0);
+  }
+  30% {
+    transform: translate3d(-3px, 4px, 0);
+  }
+  40% {
+    transform: translate3d(7px, 1px, 0);
+  }
+  50% {
+    transform: translate3d(-8px, -2px, 0);
+  }
+  60% {
+    transform: translate3d(4px, 3px, 0);
+  }
+  70% {
+    transform: translate3d(-5px, -4px, 0);
+  }
+  80% {
+    transform: translate3d(6px, 2px, 0);
+  }
+  90% {
+    transform: translate3d(-2px, -1px, 0);
+  }
+}
+
+@keyframes tb-static-drift {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 120px 80px;
+  }
+}
+
+@keyframes tb-error-blink {
+  0%,
+  45%,
+  100% {
+    opacity: 0;
+  }
+  46%,
+  52% {
+    opacity: 1;
+  }
+  70%,
+  76% {
+    opacity: 0.85;
+  }
+}
+
+.tb-broadcast-error__frame {
+  animation: tb-signal-flicker 0.45s steps(1) infinite;
+}
+
+.tb-broadcast-error__frame--heavy {
+  animation-duration: 0.18s;
+}
+
+.tb-broadcast-error__jitter {
+  animation: tb-signal-jitter 0.35s steps(2) infinite;
+}
+
+.tb-broadcast-error__static {
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.08) 0,
+      rgba(255, 255, 255, 0.08) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.04) 0,
+      rgba(255, 255, 255, 0.04) 1px,
+      transparent 1px,
+      transparent 4px
+    );
+  animation: tb-static-drift 0.6s linear infinite;
+}
+
+.tb-broadcast-error__label {
+  animation: tb-error-blink 2.4s steps(1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tb-broadcast-error__frame,
+  .tb-broadcast-error__frame--heavy,
+  .tb-broadcast-error__jitter,
+  .tb-broadcast-error__static,
+  .tb-broadcast-error__label {
+    animation: none;
+  }
+}
